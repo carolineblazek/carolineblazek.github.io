@@ -418,6 +418,32 @@ body .about-links a:hover span,
     }
 }
 
+/* ---------- Meta lines ("Type / Year") ----------
+   On one line the type never wraps. If the whole line can't fit, brand.js
+   adds .is-stacked: the type sits above the year and the slash drops out.
+   Only a type too long even for the column alone (.is-squeezed) wraps. */
+.project-type,
+.card-type{
+    white-space: nowrap;
+}
+
+.project-meta.is-stacked,
+.card-meta.is-stacked{
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 2px;
+}
+
+.project-meta.is-stacked .project-sep,
+.card-meta.is-stacked .card-sep{
+    display: none;
+}
+
+.project-meta.is-squeezed .project-type,
+.card-meta.is-squeezed .card-type{
+    white-space: normal;
+}
+
 /* ---------- Brand: the three marks ---------- */
 
 /* An inline mark. Usage: <span class="glyph" data-role="design"></span>
