@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Project pages. Shared styles (variables, header, footer) are in base.css.
-   Values follow the "Beacon Artist Union" frame in Figma:
-   1280 content width, 40px gutters, rows of 785 + 455 or 620 + 620, images 420 tall.
+   Rows follow the "Beacon Artist Union" frame in Figma: 785 + 455 or
+   620 + 620, images 420 tall, with tight gutters between them.
    ------------------------------------------------------------------ */
 
 .project{
@@ -18,12 +18,8 @@
 }
 
 .project-nav a{
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 20px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 14px;
+    line-height: 18px;
 }
 
 /* The same links repeated after the last row */
@@ -32,19 +28,17 @@
     padding-bottom: 0;
 }
 
-
-
 /* ---------- Rows ---------- */
 
 .project-sections{
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: var(--gutter);
 }
 
 .row{
     display: grid;
-    gap: 40px;
+    gap: var(--gutter);
     align-items: start;
 }
 
@@ -53,6 +47,11 @@
 .row--pair{       grid-template-columns: 1fr 1fr; }       /* image | image */
 .row--trio{       grid-template-columns: 1fr 1fr 1fr; }   /* three portrait images (social posts, carousels) */
 .row--single{     grid-template-columns: 1fr; }           /* one full-width image (a whole accordion, a long spread) */
+
+/* Copy beside an image gets a little more room than the gutter */
+.row--wide-left  > .project-copy,
+.row--reels      > .project-copy{ padding-left: var(--text-air); }
+.row--wide-right > .project-copy{ padding-right: var(--text-air); }
 
 .row img,
 .row video{
@@ -73,16 +72,14 @@
 .fit-top{    object-position: top; }
 .fit-bottom{ object-position: bottom; }
 .fit-upper{  object-position: center 25%; }
-.fit-middle{ object-position: center 60%; }
 .fit-lower-middle{ object-position: center 55%; }
-.fit-right{ object-position: right; }
 
 .row--trio img,
 .row--trio video{
     aspect-ratio: 4 / 5;
 }
 
-/* Three Instagram reels at their native 9:16 */
+/* Instagram reels at their native 9:16 */
 .row--reels{
     grid-template-columns: 1fr 1fr 1fr;
 }
@@ -107,10 +104,6 @@
 }
 
 /* ---------- Flipbook (a PDF rendered to pages, flipped with ← →) ---------- */
-
-.row--flipbook{
-    grid-template-columns: 1fr;
-}
 
 /* Sized so the whole page and its controls fit in the window together */
 .flipbook{
@@ -138,12 +131,8 @@
     justify-content: space-between;
     gap: 20px;
     padding-top: 16px;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 20px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 14px;
+    line-height: 18px;
     color: var(--ink);
 }
 
@@ -161,14 +150,11 @@
     border: 0;
     background: none;
     font: inherit;
-    letter-spacing: inherit;
     color: inherit;
     cursor: pointer;
 }
 
 .flipbook-bar button:hover,
-
-
 .flipbook-count{
     color: var(--gray);
 }
@@ -186,42 +172,23 @@
     color: var(--ink);
 }
 
-/* A video sits in any image slot and is cropped to fit it, like an image.
-   For a full-width video at its own proportions, use row--video instead. */
-.row--video{
-    grid-template-columns: 1fr;
-}
-
-.row--video video{
-    aspect-ratio: auto;
-    height: auto;
-    object-fit: contain;
-}
-
 /* ---------- Text columns ---------- */
 
 .project-copy{
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    color: #000000;
+    gap: 14px;
+    color: var(--ink);
 }
 
 .project-copy p{
     margin: 0;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
+    font-size: 15px;
+    line-height: 1.45;
 }
 
-/* Links inside project copy (e.g. a photo credit) */
-.project-copy a{
-    text-decoration: underline;
-    text-decoration-thickness: var(--line);
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-}
-
+/* Links inside project copy (a photo credit, the live site) are underlined
+   with the same hairline as the hover (base.css) */
 .project-copy .project-credit{
     color: var(--gray);
 }
@@ -230,74 +197,33 @@
     color: var(--ink);
 }
 
-
-
-/* Title block: title + meta (5px apart), then the tool pills (10px below) */
+/* Title block: title + meta, then the tool pills */
 .project-heading{
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
 }
 
 .project-title-group{
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 20px;
-    row-gap: 5px;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
-
-.project-title-group > :not(.project-mark){ grid-column: 1; }
-
-/* The project's mark, large, beside the title and meta */
-.project-mark{
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    font-size: 96px;
-    line-height: 1;
-    --mark-move: var(--spin);
-    transition: transform var(--spin-time) var(--spin-ease);
-}
-
-.project-mark::before{ display: block; }
-
-
-.project-heading:hover .project-mark{ transform: var(--mark-move); }
 
 .project-title{
     margin: 0;
-    font-size: 40px;
+    font-size: 64px;
     font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
     color: var(--ink);
 }
 
-.project-meta{
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 20px;
-    color: var(--ink);
-}
-
-.project-type{
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.project-sep{
-    color: var(--gray);
-}
-
-.project-year{
-    letter-spacing: 0.02em;
-    color: var(--gray);
+/* The type/year line is in the meta size (base.css), not the body size */
+.project-copy .project-meta{
+    font-size: 14px;
+    line-height: 18px;
 }
 
 .project-tools{
@@ -306,29 +232,30 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 6px;
 }
 
+/* Tool pills fill black on hover */
 .project-tools li{
-    padding: 7px 14px;
-    border: var(--line) solid var(--rule);
+    padding: 5px 11px;
+    border: var(--line) solid var(--ink);
     border-radius: 80px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 13px;
     line-height: 16px;
-    letter-spacing: 0.06em;
     color: var(--ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-tools li:hover{
+    background-color: var(--ink);
+    color: var(--bg);
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px){
     .project-title{
-        font-size: 32px;
-    }
-
-    .project-copy p{
-        font-size: 17px;
+        font-size: 52px;
     }
 }
 
@@ -343,16 +270,13 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Rows of three stay three across, just smaller */
-    .row.row--trio,
-    .row.row--reels{
-        gap: 10px;
+    /* A row of two reels beside copy (Peak Press): the reels pair up, the copy goes full width below */
+    .row.row--reels:has(> .project-copy){
+        grid-template-columns: 1fr 1fr;
     }
 
-    .row--trio img,
-    .row--trio video,
-    .row--reels video{
-        border-radius: 10px;
+    .row--reels > .project-copy{
+        grid-column: 1 / -1;
     }
 
     .row--single img{
@@ -367,76 +291,26 @@
         object-fit: contain;
     }
 
-    .row{
-        gap: 24px;
-    }
-
-    .project-sections{
-        gap: 40px;
-    }
-
     .project-title{
-        font-size: 28px;
-    }
-
-    .project-copy p{
-        font-size: 16px;
+        font-size: 40px;
     }
 }
 
 @media (max-width: 480px){
-    .project-nav a,
-    .project-meta,
-    .section-label,
-    .flipbook-bar{
-        font-size: 12px;
-    }
-
     .flipbook-label{
         display: none;   /* keeps the controls and the PDF link on one line */
     }
 
-    .project-meta{
-        gap: 12px;
-    }
-
-    .project-mark{
-        font-size: 64px;
-    }
-
-    .project-tools li{
+    .project-copy .project-meta{
         font-size: 13px;
-        letter-spacing: 0.04em;
     }
 
     .project-title{
-        font-size: 24px;
+        font-size: 34px;
     }
 }
 
-/* ---------- Brand: the page's role ----------
-   <main class="project" data-role="..."> sets --role and --glyph for the
-   whole page (the tokens are in base.css). */
-
-/* Tool pills fill with the page colour */
-.project-tools li{
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.project-tools li:hover{
-    background-color: var(--role);
-    border-color: var(--role);
-    color: var(--on-role);
-}
-
-/* Links in copy (credits, live site) underline in the page colour */
-.project-copy .project-credit a{
-    text-decoration-color: var(--role);
-    text-decoration-thickness: var(--line);
-}
-
 @media (prefers-reduced-motion: reduce){
-    .project-mark,
     .project-tools li{
         transition: none;
     }

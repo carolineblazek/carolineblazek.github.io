@@ -1,11 +1,9 @@
 /* ------------------------------------------------------------------
    About page. Shared styles (variables, header, footer) are in base.css.
-   Values follow the "About" frame in Figma: 1280 content, 60px gutter,
-   550px portrait / columns, 40px stack, 2px rule above the lower section.
    ------------------------------------------------------------------ */
 
 .about{
-    --portrait: 1 / 1;          /* square, so the page lands in one screen */
+    --portrait: 1 / 1;          /* square */
     padding: 64px var(--margin) 72px;
     display: flex;
     flex-direction: column;
@@ -14,43 +12,23 @@
 
 /* ---------- Portrait + intro ---------- */
 
+/* A smaller portrait, and the bio at the size of the home page tagline */
 .about-intro{
     display: grid;
-    grid-template-columns: 550fr 670fr;
-    gap: 60px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
     align-items: start;
 }
 
-/* Portrait with its credit beneath. Mirrors .project-credit on the project pages
-   (grey line, link in ink), which lives in stylesproject.css and is not loaded here. */
 .about-portrait-block{
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.about-credit{
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
-    color: var(--gray);
-}
-
-.about-credit a{
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-thickness: var(--line);
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-}
-
-
-
 /* The headshot's subject sits high in the source frame, so the vertical offset
    is set from her hairline rather than from the image: 25% leaves roughly 8%
-   of the square as headroom, the usual amount for a portrait. A plain centre
-   crop (the default) starts below her hairline and clips the top of her head. */
+   of the square as headroom, the usual amount for a portrait. */
 .about-portrait{
     width: 100%;
     aspect-ratio: var(--portrait);
@@ -58,6 +36,20 @@
     object-position: center 25%;
     border-radius: var(--radius);
     background-color: #e9e9e9;
+}
+
+/* Grey line, link in ink with the hairline underline, as on the project pages */
+.about-credit{
+    margin: 0;
+    color: var(--gray);
+}
+
+.about-credit a{
+    color: var(--ink);
+}
+
+body .about-credit a{
+    background-size: 100% var(--hover-line);
 }
 
 .about-copy{
@@ -73,27 +65,17 @@
     font-size: clamp(56px, 6.95vw, 100px);
     line-height: 1;
     letter-spacing: -0.015em;
-}
-
-/* "Hey there!" waves hello on hover: each letter lifts in turn, catching
-   one of the three colours on the way up, and the mark rocks like a hand. */
-.about-title{
     cursor: default;
 }
 
+/* "Hey there!" waves hello on hover: each letter lifts in turn */
 .wave-letter{
     display: inline-block;
 }
 
-/* Colour snaps rather than fades (black to yellow passes through olive) */
 .about-title:hover .wave-letter{
-    animation: hey-wave 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) both,
-               hey-colour 0.7s steps(1, end) forwards;
+    animation: hey-wave 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) both;
 }
-
-.about-title:hover .wave-letter:nth-child(3n+1){ --wave: var(--pink); }
-.about-title:hover .wave-letter:nth-child(3n+2){ --wave: var(--yellow); }
-.about-title:hover .wave-letter:nth-child(3n+3){ --wave: var(--blue); }
 
 .wave-letter:nth-child(2){ animation-delay: 0.05s !important; }
 .wave-letter:nth-child(3){ animation-delay: 0.10s !important; }
@@ -111,87 +93,23 @@
     100%{ transform: translateY(0); }
 }
 
-@keyframes hey-colour{
-    0%  { color: var(--wave); }
-    80% { color: var(--ink); }
-    100%{ color: var(--ink); }
-}
-
-/* The three marks, sized to the caps */
-.about-marks{
-    display: inline-flex;
-    gap: 0.06em;
-    margin-left: 0.1em;
-    vertical-align: 0.04em;
-}
-
-.about-mark{
-    display: inline-block;
-    font-size: 0.62em;
-    line-height: 1;
-    transition: transform var(--spin-time) var(--spin-ease);
-}
-
-/* Hover the greeting: the marks take the shared spin, one by one */
-.about-title:hover .about-mark{ transform: var(--spin); }
-.about-mark:nth-child(2){ transition-delay: 0.15s; }
-.about-mark:nth-child(3){ transition-delay: 0.3s; }
-
 @media (prefers-reduced-motion: reduce){
     .about-title:hover .wave-letter{
         animation: none;
     }
-
-    .about-mark{
-        transition: none;
-    }
 }
 
-.about-bio,
-.about-now{
+.about-bio{
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.about-bio p,
-.about-now li{
-    max-width: 58ch;          /* a comfortable measure; keeps widows off full-width screens */
-}
-
 .about-bio p{
     margin: 0;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
-}
-
-/* "on repeat", "current obsession", "currently working on" */
-.about-now{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.about-now li{
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
-}
-
-.about-now em{
-    font-style: italic;
-}
-
-.about-icon{
-    flex: none;
-    width: 17px;
-    height: 17px;
-    /* nudge the icon onto the text baseline rather than the line box */
-    transform: translateY(2px);
+    font-size: 25px;
+    line-height: 1.24;
+    letter-spacing: -0.005em;
 }
 
 /* ---------- Education / Contact / Experience ---------- */
@@ -223,33 +141,24 @@
     gap: 5px;
 }
 
-.about-entry-title{
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
-}
-
 .about-entry-meta{
     margin: 0;
-    font-family: var(--font-mono);
-    font-weight: 600;
+}
+
+/* Body text, as on the project pages */
+.about-credit,
+.about-entry-title,
+.about-links a,
+.about-note{
     font-size: 15px;
-    line-height: 20px;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--gray);
+    line-height: 1.45;
 }
 
-.about-experience{
-    list-style: none;
+.about-entry-title{
     margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
 }
 
+.about-experience,
 .about-links{
     list-style: none;
     margin: 0;
@@ -263,41 +172,28 @@
     display: inline-flex;
     align-items: baseline;
     gap: 12px;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
 }
 
 .about-note{
     display: flex;
     align-items: baseline;
     gap: 12px;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
     color: var(--gray);
 }
 
-
+.about-icon{
+    flex: none;
+    width: 17px;
+    height: 17px;
+    /* nudge the icon onto the text baseline rather than the line box */
+    transform: translateY(2px);
+}
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px){
-    .about-intro{
-        gap: 40px;
-    }
-
     .about-details{
         gap: 40px;
-    }
-
-    .about-bio p,
-    .about-now li,
-    .about-entry-title,
-    .about-links a,
-    .about-note,
-    .about-credit{
-        font-size: 17px;
     }
 }
 
@@ -324,21 +220,12 @@
         gap: 32px;
     }
 
-    .about-bio p,
-    .about-now li,
-    .about-entry-title,
-    .about-links a,
-    .about-note{
-        font-size: 16px;
+    .about-bio p{
+        font-size: 19px;
     }
 }
 
 @media (max-width: 480px){
-    .section-label,
-    .about-entry-meta{
-        font-size: 12px;
-    }
-
     .about-icon{
         width: 15px;
         height: 15px;

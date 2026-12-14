@@ -1,6 +1,23 @@
-// Click any project photo or video to see it full screen.
-// Slideshows (flipbook.js) open here too, with ← → arrows and a page count.
+// Click any project photo or video to see it full screen, then step through
+// every photo and video on the page with the ← → arrows (or the arrow keys).
+// Slideshows (flipbook.js) open here too, stepping through their own pages.
 // Close with the ×, Esc, or a click outside the media.
+//
+// Inline clips also start here. They carry preload="none" instead of
+// autoplay, so a page downloads only the clips near the screen: each one
+// plays as it scrolls into view and pauses once it's out of sight.
+(() => {
+    const clips = document.querySelectorAll("video[loop]");
+    if (!clips.length) return;
+    const near = new IntersectionObserver(entries => {
+        entries.forEach(({ target: v, isIntersecting }) => {
+            if (isIntersecting) v.play().catch(() => {});   // e.g. Low Power Mode: the poster stays
+            else v.pause();
+        });
+    }, { rootMargin: "300px 0px" });
+    clips.forEach(v => { v.muted = true; near.observe(v); });
+})();
+
 (() => {
     const pad = i => String(i).padStart(2, "0");
 
@@ -19,22 +36,22 @@
     const media = box.querySelector(".lightbox-media");
     const nav = box.querySelector(".lightbox-nav");
     const count = box.querySelector(".lightbox-count");
-    let gallery = null;   // { total, src(i), index, label, onChange(i) } while a slideshow is open
+    // While open: { total, index, items } for the page's media, or
+    // { total, index, src(i), label, onChange(i) } for a slideshow
+    let gallery = null;
 
     function show(node) {
         media.replaceChildren(node);
         if (!box.open) box.showModal();
     }
 
-    // A single photo or video
-    function openMedia(el) {
-        gallery = null;
-        nav.hidden = true;
+    // A copy of one photo or video, ready for full screen
+    function present(el) {
         const copy = el.cloneNode(false);
-        ["class", "loading", "tabindex", "role"].forEach(a => copy.removeAttribute(a));
+        ["class", "loading", "tabindex", "role", "style"].forEach(a => copy.removeAttribute(a));
         // Project-page videos are encoded without an audio track, so there is
         // nothing to unmute here. Reckless is the one clip that keeps sound,
-        // and it has its own toggle on the More page.
+        // and it has its own toggle on the Archive page.
         if (copy.tagName === "VIDEO") {
             copy.muted = true;
             copy.controls = true;   // scrubbing
@@ -45,28 +62,44 @@
         if (copy.tagName === "VIDEO") copy.play().catch(() => {});
     }
 
-    // A slideshow, starting on its current page
+    function render() {
+        const g = gallery;
+        count.textContent = pad(g.index) + " / " + pad(g.total);
+        if (g.items) {
+            present(g.items[g.index - 1]);
+        } else {
+            const img = new Image();
+            img.src = g.src(g.index);
+            img.alt = g.label + ", page " + g.index + " of " + g.total;
+            show(img);
+            if (g.onChange) g.onChange(g.index);   // keep the slideshow on the page in step
+        }
+    }
+
     function step(by) {
         const g = gallery;
         g.index = ((g.index - 1 + by + g.total) % g.total) + 1;
-        const img = new Image();
-        img.src = g.src(g.index);
-        img.alt = g.label + ", page " + g.index + " of " + g.total;
-        count.textContent = pad(g.index) + " / " + pad(g.total);
-        show(img);
-        if (g.onChange) g.onChange(g.index);   // keep the slideshow on the page in step
+        render();
+    }
+
+    // One photo or video, with the rest of the page's media a step away
+    function openMedia(el) {
+        const items = [...document.querySelectorAll(".zoomable")];
+        gallery = { items, total: items.length, index: items.indexOf(el) + 1 };
+        nav.hidden = items.length < 2;
+        render();
     }
 
     function openGallery(g) {
         gallery = g;
         nav.hidden = false;
-        step(0);
+        render();
     }
 
     window.Lightbox = { openMedia, openGallery };
 
-    // Project-page rows, and the pieces on the More page.
-    const SELECTOR = ".row img:not(.flipbook-page), .row video, .more-item img, .more-item video";
+    // Project-page rows, and the pieces in the Archive.
+    const SELECTOR = ".row img:not(.flipbook-page), .row video, .piece img, .piece video";
 
     document.querySelectorAll(SELECTOR).forEach(el => {
         el.classList.add("zoomable");

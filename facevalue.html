@@ -5,26 +5,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
         <title>Face Value — Caroline Blazek</title>
-        <meta name="description" content="An identity redesign for the Beacon Artist Union, an artist-run gallery in the Hudson Valley.">
-        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='1.93 -70.82 72.26 72.26'><text font-size='100' font-family='Zapf Dingbats,Apple Symbols,Segoe UI Symbol,sans-serif' fill='%23ff2e93'>✺︎</text></svg>">
+        <meta name="description" content="An installation in a women’s bathroom at Sam Fox School, with a microsite, that makes the gap between US and EU cosmetic ingredient regulation visible.">
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16.0,0.5 19.0,8.8 27.0,5.0 23.2,13.0 31.5,16.0 23.2,19.0 27.0,27.0 19.0,23.2 16.0,31.5 13.0,23.2 5.0,27.0 8.8,19.0 0.5,16.0 8.8,13.0 5.0,5.0 13.0,8.8' fill='%23111111'/></svg>">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@600&display=swap">
-        <link rel="stylesheet" href="styles/base.css?v=20261212c">
-        <script src="scripts/brand.js?v=20261212c" defer></script>
-        <link rel="stylesheet" href="styles/stylesproject.css?v=20261111h">
-        <script src="scripts/lightbox.js?v=20261013" defer></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap">
+        <link rel="stylesheet" href="styles/base.css?v=20261213-2">
+        <script src="scripts/meta-lines.js?v=20261213-2" defer></script>
+        <link rel="stylesheet" href="styles/stylesproject.css?v=20261213-2">
+        <script src="scripts/lightbox.js?v=20261213-2" defer></script>
     </head>
-    <body id="top" data-page="works">
+    <body id="top">
         <header class="site-header">
             <nav class="site-nav" aria-label="Primary">
                 <a href="index.html" class="is-active">Selected Works</a>
-                <a href="more.html">More</a>
+                <a href="archive.html">Archive</a>
                 <a href="about.html">About</a>
             </nav>
         </header>
 
-        <main class="project" data-role="design">
+        <main class="project">
             <nav class="project-nav" aria-label="Adjacent projects">
                 <a href="bauredesign.html" rel="prev">← Previous</a>
                 <a href="siptell.html" rel="next">Next →</a>
@@ -33,7 +33,7 @@
             <div class="project-sections">
 
                 <section class="row row--wide-left">
-                    <img src="images/web/design/FaceValue/flaps.jpg" alt="Pink, yellow, and blue flaps printed with cosmetic ingredient names, layered across the Face Value wall" loading="eager">
+                    <img src="images/web/design/FaceValue/flaps.jpg" alt="Pink, yellow, and blue flaps printed with cosmetic ingredient names, layered across the Face Value wall" loading="eager" fetchpriority="high">
                     <div class="project-copy">
                         <div class="project-heading">
                             <div class="project-title-group">
@@ -43,7 +43,6 @@
                                     <span class="project-sep" aria-hidden="true">/</span>
                                     <span class="project-year">2026</span>
                                 </p>
-                                <span class="project-mark glyph" data-role="design" aria-hidden="true"></span>
                             </div>
                             <ul class="project-tools" aria-label="Tools">
                                 <li>Information Design</li>
@@ -86,15 +85,15 @@
                 <section class="row row--trio">
                     <video class="fit-whole" src="images/web/design/FaceValue/ingredients-demo.mp4"
                            poster="images/web/design/FaceValue/ingredients-demo-poster.jpg"
-                           autoplay muted loop playsinline preload="metadata"
+                           muted loop playsinline preload="none"
                            aria-label="The Face Value site on a phone: the pink home page scrolling into the ingredient index, grouped by face, hair, and nails"></video>
                     <video class="fit-whole" src="images/web/design/FaceValue/label-demo.mp4"
                            poster="images/web/design/FaceValue/label-demo-poster.jpg"
-                           autoplay muted loop playsinline preload="metadata"
+                           muted loop playsinline preload="none"
                            aria-label="The yellow What the Label Won’t Tell You section, scrolling through what ingredient labels leave out"></video>
                     <video class="fit-whole" src="images/web/design/FaceValue/community-reflections-demo.mp4"
                            poster="images/web/design/FaceValue/community-reflections-demo-poster.jpg"
-                           autoplay muted loop playsinline preload="metadata"
+                           muted loop playsinline preload="none"
                            aria-label="Community Reflections: swiping through visitors’ handwritten responses from the installation’s mirrors"></video>
                 </section>
 
